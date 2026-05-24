@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "cctv" ALTER COLUMN "url" DROP NOT NULL;

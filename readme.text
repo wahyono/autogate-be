@@ -1,0 +1,6 @@
+npm i
+npm prisma init
+npx prisma migrate deploy
+npx prisma generate
+npx prisma db sseed
+npm run updateSeed 

@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  is_active Boolean
+  is_ldap   Boolean
+  id_role   String?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt 
+
+  role      Role?     @relation(fields: [id_role], references: [id])
+  @@map("users")
+  
+}
+model Menu {
+  id        String   @id @default(cuid())
+  title      String @unique
+  url       String  
+  icon      String?
+  menu_index Int 
+  parent     Boolean  @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  RolePermissions RolePermission[]
+  @@map("menu")
+
+}
+
+model Role {
+  id        String   @id @default(cuid())
+  name      String @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+  users     User[]   
+ 
+  RolePermission RolePermission[]
+ @@map("role")
+}
+
+model RolePermission {
+  id        String   @id @default(cuid())
+  id_role   String
+  id_menu String
+  status Boolean @default(false)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  role Role @relation(fields: [id_role], references: [id])
+  menu Menu @relation(fields: [id_menu], references: [id])
+
+@@map("role_permission")
+
+
+}
+
+model Station {
+  id        String   @id @default(cuid())
+  station_code String  @unique
+  name      String   @unique
+  address   String?
+  ip        String?
+  max_speed Int
+  latitude  Float?
+  longitude Float?
+  ip_cctv   String?
+  url_cctv  String?
+  is_active Boolean @default(true)
+  status    Boolean @default(false)
+  lastSeen    DateTime?
+  version   String?
+  color   String?
+  index Int?
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  
+
+  @@map("station")
+  Violation Violation[]
+  LogConnectivity LogConnectivity[]
+}
+
+model LogConnectivity {
+  id          String   @id @default(cuid())
+  stationId   String
+  status      Boolean  
+  timestamp   DateTime @default(now())
+
+  station     Station  @relation(fields: [stationId], references: [id])
+
+  @@map("log_connectivity")
+}
+
+model Violation{
+  id        String   @id @default(cuid())
+  vlx_code  String 
+  id_station String
+  vlx_type  String @default("")
+  max_speed Int
+  speed     Int
+  image     String?
+  time      DateTime
+  is_sync   Boolean @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  station Station @relation(fields: [id_station], references: [id])
+
+  @@map("violation")
+}
+
