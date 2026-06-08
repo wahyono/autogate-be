@@ -5,8 +5,14 @@
   "main": "src/index.mjs",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "updateSeed": "node prisma/updateSeed.js",
-    "start": "node src/index.mjs"
+    "start": "node src/index.mjs",
+    "dev": "nodemon src/index.mjs",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:setup": "prisma migrate deploy && prisma db seed && npm run updateSeed",
+    "updateSeed": "node prisma/updateSeed.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js",
@@ -29,6 +35,8 @@
     "ldapjs": "^3.0.7",
     "path": "^0.12.7",
     "prisma": "^6.1.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
     "uuid": "^11.1.0",
     "zod": "^3.24.1"
   },

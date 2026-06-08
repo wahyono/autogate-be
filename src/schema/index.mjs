@@ -41,6 +41,8 @@ export const stationSchema = z.object({
     .min(3, "minimum 3 character")
     .max(20, "maximum 20 character"),
   address: z.string().min(3, "minimum 3 character").optional(),
+  ip_cctv: z.string().optional(),
+  url_cctv: z.string().optional(),
 });
 
 export const cctvSchema = z.object({

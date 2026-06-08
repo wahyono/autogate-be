@@ -23,6 +23,7 @@ import startConnectivityCheck from "./Middleware/heartCheck.mjs";
 import newPassword from "./changePassword/change.password.controller.mjs";
 import heartbeat from "./heartbeat/heartbeat.controller.mjs";
 import dashboard from "./dashboard/dashboard.controller.mjs";
+import { setupSwagger } from "./swagger/index.mjs";
 startConnectivityCheck();
 const app = express();
 const corsOptions = {
@@ -32,6 +33,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 dotenv.config();
+setupSwagger(app);
 
 app.use(express.json({ limit: '100mb' }));
 app.use(express.urlencoded({ limit: '100mb', extended: true }));

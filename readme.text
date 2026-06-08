@@ -1,6 +1,64 @@
-npm i
-npm prisma init
-npx prisma migrate deploy
-npx prisma generate
-npx prisma db sseed
-npm run updateSeed 
+=== SSC Melak Backend - Panduan Setup ===
+
+Persyaratan:
+- Node.js 18+ (terpasang: v22)
+- PostgreSQL (terpasang: PostgreSQL 17, service: postgresql-x64-17)
+
+1. Install dependency
+   npm install
+
+2. Buat file .env dari template
+   copy .env.example .env
+
+   Edit .env dan isi:
+   - DATABASE_URL  -> user, password, nama database PostgreSQL
+   - PORT          -> port API (contoh: 3001)
+   - JWT_SECRET    -> string acak untuk token login
+   - LDAP_SERVER      -> URL LDAP (jika dipakai)
+   - SWAGGER_ENABLED  -> true/false untuk API docs
+
+3. Buat database di PostgreSQL (sekali saja)
+   Buka pgAdmin atau psql, lalu jalankan:
+   CREATE DATABASE ssc_melak;
+
+   Atau lewat command line (ganti PASSWORD_ANDA):
+   "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -c "CREATE DATABASE ssc_melak;"
+
+4. Push / apply schema database
+
+   Opsi A — Production / recommended (pakai migration history):
+   npm run db:migrate
+
+   Opsi B — Development cepat (sync schema tanpa migration file):
+   npm run db:push
+
+5. Generate Prisma Client (jika belum)
+   npm run db:generate
+
+6. Seed data awal (user admin + menu)
+   npm run db:seed
+   npm run updateSeed
+
+   Atau sekaligus (migrate + seed + updateSeed):
+   npm run db:setup
+
+   Login default setelah updateSeed:
+   - Email/username: admin@admin.com / admin
+   - Password: 12345
+
+7. Jalankan server
+   npm start
+   atau development dengan auto-reload:
+   npm run dev
+
+   API tersedia di: http://localhost:PORT/
+   Contoh health check: http://localhost:3001/
+
+   Swagger UI (jika SWAGGER_ENABLED=true):
+   http://localhost:PORT/api-docs
+   OpenAPI JSON: http://localhost:PORT/api-docs.json
+
+Catatan:
+- File .env tidak di-commit ke git (ada di .gitignore)
+- Folder public/images dipakai untuk menyimpan gambar violation
+- Frontend perlu NEXT_PUBLIC_API_URL mengarah ke backend (contoh: http://localhost:3001/api)

@@ -6,6 +6,10 @@ import {
   editStationService,
   findStationByIdService,
 } from "./station.service.mjs";
+import {
+  proxyCctvSnapshot,
+  proxyCctvStream,
+} from "./cctv.proxy.mjs";
 
 const router = express.Router();
 
@@ -54,6 +58,32 @@ router.get("/search", async (req, res) => {
     }
   } catch (error) {
     res.status(500).json({ error: error.message });
+  }
+});
+
+router.get("/:id/cctv/snapshot", async (req, res) => {
+  try {
+    const { buffer, contentType } = await proxyCctvSnapshot(req.params.id);
+    res.setHeader("Content-Type", contentType);
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.send(buffer);
+  } catch (error) {
+    res
+      .status(error.status || 500)
+      .json({ message: error.message || "Failed to load CCTV snapshot" });
+  }
+});
+
+router.get("/:id/cctv/stream", async (req, res) => {
+  try {
+    await proxyCctvStream(req.params.id, req, res);
+  } catch (error) {
+    if (!res.headersSent) {
+      res
+        .status(error.status || 500)
+        .json({ message: error.message || "Failed to load CCTV stream" });
+    }
   }
 });
 
